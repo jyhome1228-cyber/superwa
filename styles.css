@@ -572,3 +572,25 @@ html{scroll-padding-top:20px}
  .header-masidda-logo{width:85px!important}
  .header-masidda-logo img{width:85px!important;max-width:85px!important}
 }
+
+/* Phase 1: preserve 520px storefront, make mobile links and live entry explicit. */
+.footer-legal { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; line-height:1.6; margin:20px 0 0; }
+.footer-legal a { text-decoration:underline; text-underline-offset:3px; }
+.live-listing { padding:0 22px 36px; }
+.live-listing a { display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid #ff568f; color:#a62b55; font-weight:700; font-size:14px; }
+.main-nav-inner>a { min-height:44px; }
+.header-actions .icon-btn { min-width:36px; min-height:40px; }
+.hero-pagination .dots button { position:relative; }
+.hero-pagination .dots button:before { content:""; position:absolute; inset:-12px -4px; }
+.search-open { overflow:hidden; }
+@media(max-width:350px) {
+  .header .header-brand-lockup .superwa-header-logo,
+  .header .header-brand-lockup .superwa-header-logo img { width:92px!important; min-width:92px!important; max-width:92px!important; }
+  .header-masidda-logo,.header-masidda-logo img { width:76px!important; max-width:76px!important; }
+}
+@media(prefers-reduced-motion:reduce) { .hero-track { transition:none!important; } }
+/* Desktop side promotion must fit medium laptop viewports. */
+@media(min-width:951px) and (max-width:1100px) {
+  .right-promo { width:min(250px,calc(50vw - 305px))!important; left:calc(50% + 285px)!important; }
+  .side-banner { max-width:100%; }
+}
