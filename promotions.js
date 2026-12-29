@@ -1,5 +1,4 @@
-// Shared preview banner data. Source images and destination URLs are from the
-// existing brand assets / public Superwa storefront; no production edit.
+// Original fruit campaign artwork for the GitHub preview.
 (() => {
   const rail = document.querySelector('[data-promotions]');
   if (!rail) return;
@@ -8,8 +7,8 @@
     {
       label: '제철 과일', delay: 6000, type: 'fruit',
       slides: [
-        { name: '마시따 부사사과', img: 'https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-045407-2026-11-10-1-50-19-5f9f5aec.webp', alt: '마시따 분홍 선물 상자에 담긴 사과', href: './product.html?item=apple' },
-        { name: '제주 감귤', img: 'https://ecimg.cafe24img.com/pg2387b95914431016/superwa1/web/product/medium/20261202/f55b71364469b999f7dd4a0be465a12b.png', alt: '제주 감귤밭과 손에 든 감귤', href: 'https://superwa1.cafe24.com/product/%EC%8A%88%ED%8D%BC%EC%99%80-%EC%A0%9C%EC%A3%BC-%ED%96%87%EC%82%B4-%EB%8B%B4%EC%9D%80-12%EB%B8%8C%EB%A6%AD%EC%8A%A4%EC%9D%B4%EC%83%81-%EA%B0%90%EA%B7%A4-25kg-3kg-5kg/327/category/1/display/3/?icid=MAIN.product_listmain_2' }
+        { name: '마시따 부사사과', img: './assets/masidda-apple.webp', alt: '마시따 핑크 스티커가 붙은 부사사과', href: './product.html?item=apple' },
+        { name: '제주 감귤', img: './assets/masidda-mandarin.webp', alt: '마시따 핑크 스티커가 붙은 제주 감귤', href: 'https://superwa1.cafe24.com/product/%EC%8A%88%ED%8D%BC%EC%99%80-%EC%A0%9C%EC%A3%BC-%ED%96%87%EC%82%B4-%EB%8B%B4%EC%9D%80-12%EB%B8%8C%EB%A6%AD%EC%8A%A4%EC%9D%B4%EC%83%81-%EA%B0%90%EA%B7%A4-25kg-3kg-5kg/327/category/1/display/3/?icid=MAIN.product_listmain_2' }
       ]
     },
     {
