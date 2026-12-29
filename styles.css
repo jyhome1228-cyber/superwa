@@ -712,3 +712,13 @@ html{scroll-padding-top:20px}
 .brand-shortcut img{width:68%;display:block;filter:brightness(0) invert(1)}
 .store .brand-shortcut:hover .cat-circle{background:#d92b69}
 #recommend{scroll-margin-top:145px}
+
+.promo-join{background:#ff568f;color:white}
+.promo-join .benefit-copy strong{color:white}
+.promo-join .benefit-art{inset:30% 10% 18%;background:url('./assets/welcome-ticket.webp') center/contain no-repeat;mask-image:none}
+.promo-review .benefit-art{inset:0 7% 18%;mask-image:linear-gradient(transparent 25%,black 46%,black 96%,transparent),linear-gradient(90deg,transparent,black 5%,black 95%,transparent);mask-composite:intersect}
+.benefit-signature{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:33%;display:flex;align-items:center;gap:3%;pointer-events:none}
+.benefit-signature img:first-child{width:22%;filter:brightness(0) invert(1)}
+.benefit-signature img:last-child{width:75%}
+.promo-review .benefit-signature{filter:brightness(0) saturate(100%) invert(20%) sepia(77%) saturate(2896%) hue-rotate(318deg) brightness(82%)}
+@container(max-width:240px){.benefit-signature{bottom:10%;width:37%}.benefit-copy{padding-top:10cqi}}

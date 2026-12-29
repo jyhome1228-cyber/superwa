@@ -27,7 +27,7 @@
     wrap.setAttribute('aria-roledescription', '캐러셀');
     wrap.innerHTML = group.slides.map((slide, i) => group.type === 'fruit'
       ? `<a class="promo-slide promo-fruit${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name} 상품 보기"><img class="promo-fruit-img" src="${slide.img}" alt="${slide.alt}" decoding="async"><span class="promo-fruit-caption"><strong>${slide.name.replace('마시따 ','')}</strong></span></a>`
-      : `<a class="promo-slide promo-benefit promo-${slide.className}${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name}, ${slide.prefix || ''} ${slide.amount}원 ${slide.description}"><span class="benefit-art" aria-hidden="true"></span><span class="benefit-copy"><span>${i ? '리뷰 작성 시 최대' : '신규 회원 전용'}</span><strong>${slide.amount}원 ${i ? '적립' : '쿠폰'}</strong></span></a>`).join('') +
+      : `<a class="promo-slide promo-benefit promo-${slide.className}${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name}, ${slide.prefix || ''} ${slide.amount}원 ${slide.description}"><span class="benefit-art" aria-hidden="true"></span><span class="benefit-copy"><span>${i ? '리뷰 작성 시 최대' : '신규 회원 전용'}</span><strong>${slide.amount}원 ${i ? '적립' : '쿠폰'}</strong></span><span class="benefit-signature" aria-hidden="true"><img src="./assets/masidda-favicon.svg" alt=""><img src="./assets/masidda-logo-white.svg" alt=""></span></a>`).join('') +
       `<div class="promo-controls" aria-label="${group.label} 배너 선택">${group.slides.map((s,i)=>`<button type="button" class="promo-dot${i===0?' is-active':''}" aria-label="${s.name} 배너" aria-pressed="${i===0}"><span></span></button>`).join('')}</div>`;
     rail.append(wrap);
     const slides = [...wrap.querySelectorAll('.promo-slide')];
