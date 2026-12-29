@@ -40,8 +40,11 @@ with sync_playwright() as p:
                     assert group.locator('.promo-dot span').first.bounding_box()['width']<=6
                     assert group.evaluate('(el)=>el.clientWidth>100 && el.clientHeight>100')
                 if width>950:
-                    assert 'masidda-cursor.svg' in page.locator('body').evaluate('(e)=>getComputedStyle(e).cursor')
+                    page.mouse.move(50,60)
+                    assert page.locator('.pointer-mark').is_visible()
+                    assert 'url(' not in page.locator('body').evaluate('(e)=>getComputedStyle(e).cursor')
                 if width<=520:
+                    assert page.locator('.pointer-mark').is_hidden()
                     assert 'masidda-cursor' not in page.locator('body').evaluate('(e)=>getComputedStyle(e).cursor')
             assert not errors,errors
         print(f'{width}px: 4 banners, manual pagination, pause, responsive layout OK')

@@ -20,7 +20,6 @@
       ]
     }
   ];
-  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   groups.forEach(group => {
     const wrap = document.createElement('section');
@@ -28,7 +27,7 @@
     wrap.setAttribute('aria-label', group.label);
     wrap.setAttribute('aria-roledescription', '캐러셀');
     wrap.innerHTML = group.slides.map((slide, i) => group.type === 'fruit'
-      ? `<a class="promo-slide promo-fruit${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name} 상품 보기"><img class="promo-fruit-img" src="${slide.img}" alt="${slide.alt}" decoding="async"><span class="promo-fruit-caption"><strong>${slide.name}</strong><span>상품 보기 ${arrow}</span></span></a>`
+      ? `<a class="promo-slide promo-fruit${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name} 상품 보기"><img class="promo-fruit-img" src="${slide.img}" alt="${slide.alt}" decoding="async"><span class="promo-fruit-caption"><strong>${slide.name.replace('마시따 ','')}</strong></span></a>`
       : `<a class="promo-slide promo-benefit promo-${slide.className}${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name}, ${slide.prefix || ''} ${slide.amount}원 ${slide.description}"><span class="benefit-art" aria-hidden="true"></span><span class="benefit-copy"><span>${i ? '리뷰 작성 시 최대' : '신규 회원 전용'}</span><strong>${slide.amount}원 ${i ? '적립' : '쿠폰'}</strong></span></a>`).join('') +
       `<div class="promo-controls" aria-label="${group.label} 배너 선택">${group.slides.map((s,i)=>`<button type="button" class="promo-dot${i===0?' is-active':''}" aria-label="${s.name} 배너" aria-pressed="${i===0}"><span></span></button>`).join('')}</div>`;
     rail.append(wrap);
@@ -85,4 +84,23 @@
   }
   narrow.addEventListener('change',place);
   place();
+})();
+// Keep the system cursor and its original click target.
+(() => {
+  const mark=document.createElement('span');
+  mark.className='pointer-mark';
+  mark.setAttribute('aria-hidden','true');
+  mark.hidden=true;
+  document.body.append(mark);
+  const hide=()=>{mark.hidden=true};
+  window.addEventListener('pointermove',e=>{
+    if(!matchMedia('(any-pointer:fine)').matches||e.pointerType!=='mouse'||e.target.closest?.('input,textarea,[contenteditable=true]')) return hide();
+    const x=e.clientX+(e.clientX+36>innerWidth?-26:15);
+    const y=e.clientY+(e.clientY+28>innerHeight?-23:6);
+    mark.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    mark.hidden=false;
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',hide);
+  window.addEventListener('blur',hide);
+  document.addEventListener('visibilitychange',hide);
 })();
