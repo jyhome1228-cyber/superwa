@@ -21,8 +21,6 @@
     }
   ];
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const pauseIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8m4-8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const playIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 6 4-6 4Z" fill="currentColor"/></svg>';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   groups.forEach(group => {
     const wrap = document.createElement('section');
@@ -31,13 +29,12 @@
     wrap.setAttribute('aria-roledescription', '캐러셀');
     wrap.innerHTML = group.slides.map((slide, i) => group.type === 'fruit'
       ? `<a class="promo-slide promo-fruit${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name} 상품 보기"><img class="promo-fruit-img" src="${slide.img}" alt="${slide.alt}" decoding="async"><span class="promo-fruit-caption"><strong>${slide.name}</strong><span>상품 보기 ${arrow}</span></span></a>`
-      : `<a class="promo-slide promo-benefit promo-${slide.className}${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name}, ${slide.prefix || ''} ${slide.amount}원 ${slide.description}"><div class="promo-benefit-brand"><img src="./assets/masidda-logo-${slide.className === 'join' ? 'white' : 'pink'}.svg" alt="MASIDDA"></div><span class="promo-benefit-name">${slide.name}</span><span class="promo-ticket">${slide.prefix ? '<span class="promo-ticket-prefix">'+slide.prefix+'</span>' : ''}<span class="promo-amount">${slide.amount}<small>${slide.unit}</small></span><span class="promo-ticket-desc">${slide.description}</span></span><span class="promo-benefit-link">${slide.cta} ${arrow}</span></a>`).join('') +
-      `<div class="promo-controls" aria-label="${group.label} 배너 선택">${group.slides.map((s,i)=>`<button type="button" class="promo-dot${i===0?' is-active':''}" aria-label="${s.name} 배너" aria-pressed="${i===0}"><span></span></button>`).join('')}<button class="promo-pause" type="button" aria-label="${group.label} 자동 이동 정지" aria-pressed="false">${pauseIcon}</button></div>`;
+      : `<a class="promo-slide promo-benefit promo-${slide.className}${i === 0 ? ' is-active' : ''}" href="${slide.href}" aria-label="${slide.name}, ${slide.prefix || ''} ${slide.amount}원 ${slide.description}"><span class="benefit-art" aria-hidden="true"></span><span class="benefit-copy"><span>${i ? '리뷰 작성 시 최대' : '신규 회원 전용'}</span><strong>${slide.amount}원 ${i ? '적립' : '쿠폰'}</strong></span></a>`).join('') +
+      `<div class="promo-controls" aria-label="${group.label} 배너 선택">${group.slides.map((s,i)=>`<button type="button" class="promo-dot${i===0?' is-active':''}" aria-label="${s.name} 배너" aria-pressed="${i===0}"><span></span></button>`).join('')}</div>`;
     rail.append(wrap);
     const slides = [...wrap.querySelectorAll('.promo-slide')];
     const dots = [...wrap.querySelectorAll('.promo-dot')];
-    const pause = wrap.querySelector('.promo-pause');
-    let active=0, manualPaused=false, hover=false, focus=false, timer;
+    let active=0, hover=false, focus=false, timer;
     function show(index) {
       active=(index+slides.length)%slides.length;
       slides.forEach((slide, i) => {
@@ -54,21 +51,14 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!manualPaused && !hover && !focus && !motion.matches && !document.hidden && wrap.getClientRects().length) {
+      if (!hover && !focus && !motion.matches && !document.hidden && wrap.getClientRects().length) {
         timer=setTimeout(()=>{show(active+1);schedule()},group.delay);
       }
     }
-    function refreshPause() {
-      pause.hidden=motion.matches;
-      pause.setAttribute('aria-pressed',String(manualPaused));
-      pause.setAttribute('aria-label',group.label+' 자동 이동 '+(manualPaused?'재생':'정지'));
-      pause.innerHTML=manualPaused?playIcon:pauseIcon;
-    }
-    show(0); refreshPause();
+    show(0);
     dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule()}));
-    pause.addEventListener('click',()=>{manualPaused=!manualPaused;refreshPause();schedule()});
-    wrap.addEventListener('mouseenter',()=>{hover=true;schedule()});
-    wrap.addEventListener('mouseleave',()=>{hover=false;schedule()});
+    wrap.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse';schedule()});
+    wrap.addEventListener('pointerleave',()=>{hover=false;schedule()});
     wrap.addEventListener('focusin',()=>{focus=true;schedule()});
     wrap.addEventListener('focusout',event=>{if(!wrap.contains(event.relatedTarget)){focus=false;schedule()}});
     // Touch users can still swipe or use the two buttons.
@@ -78,7 +68,7 @@
       const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4){show(active+(dx<0?1:-1));schedule()}
     },{passive:true});
-    motion.addEventListener('change',()=>{refreshPause();schedule()});
+    motion.addEventListener('change',()=>{schedule()});
     document.addEventListener('visibilitychange',schedule);
     rail.addEventListener('promo-layout',()=>{hover=false;focus=wrap.contains(document.activeElement);schedule()});
     schedule();

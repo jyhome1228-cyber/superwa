@@ -36,10 +36,8 @@ with sync_playwright() as p:
                     assert group.locator('.promo-slide').nth(0).get_attribute('tabindex')=='-1'
                     group.locator('.promo-dot').nth(0).click()
                     assert group.locator('.promo-slide').nth(0).get_attribute('aria-hidden')=='false'
-                    group.locator('.promo-pause').click()
-                    assert group.locator('.promo-pause').get_attribute('aria-pressed')=='true'
-                    group.locator('.promo-pause').click()
-                    assert group.locator('.promo-pause').get_attribute('aria-pressed')=='false'
+                    assert group.locator('button').count()==2
+                    assert group.locator('.promo-dot span').first.bounding_box()['width']<=6
                     assert group.evaluate('(el)=>el.clientWidth>100 && el.clientHeight>100')
                 if width>950:
                     assert 'masidda-cursor.svg' in page.locator('body').evaluate('(e)=>getComputedStyle(e).cursor')
@@ -61,7 +59,7 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':390,'height':900})
     assert page.locator('[data-mobile-promotions] [data-promotions]').count()==1
     page.emulate_media(reduced_motion='reduce')
-    assert page.locator('.promo-pause').first.is_hidden()
+    assert page.locator('.promo-pause').count()==0
     print('Autoplay, hover pause, desktop-to-mobile relocation, reduced motion OK')
     browser.close()
 server.shutdown()
