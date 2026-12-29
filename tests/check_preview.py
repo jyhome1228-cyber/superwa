@@ -40,8 +40,8 @@ with sync_playwright() as p:
             if name=='index':
                 assert page.locator('#cartBtn').get_attribute('href').endswith('/order/basket.html')
                 assert page.locator('.main-nav a[href="./masidda.html"]').count()==1
-                assert page.locator('.category-icons a').count()==5
-                assert page.locator('.category-icons a').nth(1).get_attribute('href').endswith('cate_no=27')
+                assert page.locator('.category-icons a').count()==6
+                assert page.locator('.category-icons a').nth(2).get_attribute('href').endswith('cate_no=27')
                 page.locator('.search-toggle').first.click()
                 assert page.locator('#searchOverlay').is_visible()
                 page.keyboard.press('Escape')

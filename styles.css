@@ -701,3 +701,12 @@ html{scroll-padding-top:20px}
 .benefit-art{bottom:5%;mask-image:linear-gradient(black 97%,transparent)}
 .benefit-copy{padding-top:13cqi}
 .promo-carousel-benefit .promo-controls{bottom:0}
+
+.store .category-icons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:30px clamp(6px,2vw,16px)}
+.store .category-icons a{display:flex;align-items:center;flex-direction:column;gap:9px;white-space:nowrap;letter-spacing:-.045em;font-size:clamp(10px,2.9vw,12px)!important}
+.store .category-icons .cat-circle{width:clamp(39px,12vw,58px);height:auto;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.store .category-icons svg{width:54%;height:54%}
+.store .brand-shortcut .cat-circle{background:#ff568f;border-color:#ff568f}
+.brand-shortcut img{width:68%;display:block;filter:brightness(0) invert(1)}
+.store .brand-shortcut:hover .cat-circle{background:#d92b69}
+#recommend{scroll-margin-top:145px}
