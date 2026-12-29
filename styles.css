@@ -722,3 +722,17 @@ html{scroll-padding-top:20px}
 .benefit-signature img:last-child{width:75%}
 .promo-review .benefit-signature{filter:brightness(0) saturate(100%) invert(20%) sepia(77%) saturate(2896%) hue-rotate(318deg) brightness(82%)}
 @container(max-width:240px){.benefit-signature{bottom:10%;width:37%}.benefit-copy{padding-top:10cqi}}
+
+.market-home .header .header-brand-lockup{--parent-logo-width:126px;--main-logo-width:104px;width:126px;gap:0!important}
+.market-home .footer-brand img{width:145px;filter:brightness(0) invert(1);margin-left:-4px}
+.market-home .line-promo .line-promo-copy{top:50%;transform:translateY(-50%);left:5%;gap:12px}
+.market-home .line-promo:after{background:linear-gradient(90deg,#fff2f6f5,rgba(255,241,246,.74) 38%,transparent 72%)}
+.market-home .line-promo-copy b{font-size:13px;letter-spacing:-.035em;border-bottom:1px solid;width:fit-content;padding-bottom:3px;margin-top:10px}
+.market-range{padding:0 5% 32px}
+.market-range #reviews{margin-top:0;border-block:1px solid #eee;padding:17px 0;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650}
+.market-range #reviews span{font-size:22px;line-height:1}
+@media(max-width:520px){
+.market-home .header .header-brand-lockup{--parent-logo-width:110px;--main-logo-width:92px;width:110px}
+.market-home .line-promo .line-promo-copy strong{font-size:21px}
+.market-home .line-promo,.market-home .line-promo>img{min-height:0;height:245px}
+}

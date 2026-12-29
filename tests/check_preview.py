@@ -33,7 +33,7 @@ with sync_playwright() as p:
                     // Optical bounds of the original SUPERWA SVG (MASIDDA fills its viewBox).
                     return {left:s.left+s.width*.029-m.left,ratio:s.width*.938/m.width,gap:m.top-s.top-s.height*.8333,top:s.top+s.height*.1167-h.top,bottom:h.bottom-m.bottom,actions:document.querySelector('.header-actions').getBoundingClientRect().left-m.right};
                 }""")
-                if not (abs(mark['left'])<.2 and .64<mark['ratio']<.67 and 5<=mark['gap']<=8 and min(mark['top'],mark['bottom'])>=10 and mark['actions']>24):
+                if not (abs(mark['left'])<.2 and (1.11<mark['ratio']<1.15 if name=='index' else .64<mark['ratio']<.67) and 5<=mark['gap']<=8 and min(mark['top'],mark['bottom'])>=10 and mark['actions']>24):
                     errors.append(f'{width} {name} optical logo alignment {mark}')
             for href in page.locator('a[href^="./"]').evaluate_all('(els)=>els.map(a=>a.getAttribute("href"))'):
                 if not (root/urlparse(href).path).exists():errors.append('broken internal link '+href)
