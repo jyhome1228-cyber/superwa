@@ -26,3 +26,9 @@ python tests/check_preview.py
 python tests/check_cafe24_patch.py
 # 필요 시 CHROMIUM_PATH로 설치된 Chromium 실행 파일을 지정한다.
 ```
+
+## 2026-12-29 재확인
+- 실제 PC 스킨 1363px: 기존 헤더와 6개 메뉴, 추천상품 뒤 기존 중간 배너 확인. 마시따 전용 메뉴/로고 미반영.
+- 실제 DOM의 #header .kd-logo, .kd-top-category, #contents .xans-product-listmain-1 확인 후 선택자 적용.
+- JS 문법 검사 완료. 로컬 Chromium 실행 파일 누락으로 반응형 자동 검수 재실행 실패. 이전 QA 수치와 혼동하지 않음.
+- 관리자 로그인 화면으로 이동 확인. 실제 스킨 적용 및 모바일 실사이트 검수는 로그인 이후 필요.

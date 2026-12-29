@@ -594,3 +594,15 @@ html{scroll-padding-top:20px}
   .right-promo { width:min(250px,calc(50vw - 305px))!important; left:calc(50% + 285px)!important; }
   .side-banner { max-width:100%; }
 }
+
+/* 2026-12-29 customer-approved vertical brand hierarchy */
+.header .header-brand-lockup{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:134px;min-width:0}
+.header .header-brand-lockup .superwa-header-logo{width:65px!important;min-width:65px!important;max-width:65px!important;height:18px!important}
+.header .header-brand-lockup .superwa-header-logo img{width:65px!important;min-width:0!important;max-width:65px!important;height:18px!important;max-height:18px!important;object-position:center!important}
+.header .header-brand-divider{display:none!important}
+.header .header-masidda-logo{width:132px!important;height:34px!important}
+.header .header-masidda-logo img{width:132px!important;max-width:132px!important;height:auto!important;max-height:34px!important}
+@media(max-width:390px){
+  .header .header-brand-lockup{width:120px}
+  .header .header-masidda-logo,.header .header-masidda-logo img{width:118px!important;max-width:118px!important}
+}

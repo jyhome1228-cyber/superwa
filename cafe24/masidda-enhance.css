@@ -1,12 +1,12 @@
 /* Isolated MASIDDA layer; native product list/order/payment modules are untouched.
    Remove the two includes to roll back. */
 .msd-enhanced { --msd-pink:#ff568f; --msd-ink:#242124; }
-.msd-enhanced #header .kd-logo { display:flex; align-items:center; justify-content:center; gap:10px; width:auto; max-width:calc(100% - 84px); margin-inline:auto; }
-.msd-enhanced #header .kd-logo>a { display:flex; justify-content:center; align-items:center; min-width:0; height:42px; }
-.msd-enhanced #header .kd-logo>a:first-child { width:116px; }
-.msd-enhanced #header .kd-logo>a.msd-brand-logo { width:100px; color:#a62b55; font-weight:700; font-size:13px; }
-.msd-enhanced #header .kd-logo>a img { display:block; width:100%; height:auto; max-height:40px; object-fit:contain; }
-.msd-brand-divider { flex:none; width:1px; height:22px; background:#e9dfe3; }
+.msd-enhanced #header .kd-header { min-height:85px; }
+.msd-enhanced #header .kd-logo { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:134px; max-width:calc(100% - 92px); margin-inline:auto; }
+.msd-enhanced #header .kd-logo>a { display:flex; justify-content:center; align-items:center; min-width:0; }
+.msd-enhanced #header .kd-logo>a.msd-parent-logo { width:65px; height:18px; }
+.msd-enhanced #header .kd-logo>a.msd-brand-logo { width:132px; height:35px; color:#a62b55; font-weight:700; font-size:13px; }
+.msd-enhanced #header .kd-logo>a img { display:block; width:100%; height:100%; object-fit:contain; }
 .msd-enhanced #header .kd-top-category { overflow-x:auto; scrollbar-width:none; }
 .msd-enhanced #header .kd-top-category::-webkit-scrollbar { display:none; }
 .msd-enhanced #header .kd-top-category ul { display:flex; justify-content:space-between; min-width:max-content; gap:16px; padding-inline:18px; }
@@ -14,9 +14,9 @@
 .msd-enhanced #header .kd-top-category a { display:flex; align-items:center; min-height:44px; white-space:nowrap; }
 .msd-enhanced #header .msd-nav-entry a { color:#a62b55; font-weight:700; }
 .msd-enhanced #header .msd-nav-entry a[aria-current=page] { border-bottom:2px solid var(--msd-pink); }
-.msd-home-intro { box-sizing:border-box; text-align:left; background:var(--msd-pink); color:#241721; padding:30px 24px; }
+.msd-home-intro { box-sizing:border-box; text-align:left; background:var(--msd-pink); color:#241721; padding:24px 24px; margin:24px 0; }
 .msd-home-wordmark { display:block; width:108px; height:34px; object-fit:contain; object-position:left center; margin-bottom:16px; }
-.msd-home-intro h2 { color:inherit; font-size:23px; line-height:1.35; letter-spacing:-.04em; margin:0 0 6px; }
+.msd-home-intro h2 { color:inherit; font-size:20px; line-height:1.35; letter-spacing:-.04em; margin:0 0 6px; }
 .msd-home-intro p { font-size:13px; margin:0 0 18px; color:inherit; }
 .msd-action { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; background:#fff; color:#242124!important; border:1px solid #fff; font-size:13px; font-weight:700; text-decoration:none; }
 .msd-enhanced :is(.msd-brand-logo,.msd-action,.msd-nav-entry a):focus-visible { outline:2px solid #242124; outline-offset:2px; }
@@ -40,12 +40,12 @@
 .msd-brand-story p { font-size:14px; line-height:1.7; margin:0; }
 .msd-brand-back { display:flex; justify-content:center; align-items:center; padding:16px; margin:22px 20px; border:1px solid #dedade; font-size:14px; font-weight:700; }
 @media(max-width:390px){
-  .msd-enhanced #header .kd-logo { gap:7px; }
-  .msd-enhanced #header .kd-logo>a:first-child { width:96px; }
-  .msd-enhanced #header .kd-logo>a.msd-brand-logo { width:82px; }
+  .msd-enhanced #header .kd-logo { gap:3px; width:124px; }
+  .msd-enhanced #header .kd-logo>a.msd-parent-logo { width:61px; }
+  .msd-enhanced #header .kd-logo>a.msd-brand-logo { width:120px; }
   .msd-enhanced #header .kd-top-category ul { gap:13px; padding-inline:13px; }
 }
 @media(max-width:340px){
-  .msd-enhanced #header .kd-logo>a:first-child { width:82px; }
-  .msd-enhanced #header .kd-logo>a.msd-brand-logo { width:72px; }
+  .msd-enhanced #header .kd-logo { width:115px; }
+  .msd-enhanced #header .kd-logo>a.msd-brand-logo { width:112px; }
 }
