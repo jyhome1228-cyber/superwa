@@ -767,3 +767,15 @@ html{scroll-padding-top:20px}
 .market-home .sw-scroll .sw-item del{display:block;margin-top:3px}
 .market-home .sw-scroll{gap:12px}
 .market-home .hero-pagination{color:white;text-shadow:0 1px 3px #0009}
+
+.footer-brand.paired{display:flex;align-items:center;gap:16px;padding-bottom:30px!important}
+.footer-brand.paired a{width:min(43%,137px)}
+.footer-brand.paired a+a{width:min(39%,123px)}
+.footer-brand.paired a img{width:100%;margin:0;filter:brightness(0) invert(1)}
+.sw-main-banner{container-type:inline-size;color:white}
+.orchard{position:absolute;inset:auto 0 0;padding:30% 6% 15%;color:white;background:linear-gradient(transparent,#210710ab);font-size:3.4cqw;letter-spacing:-.035em}
+.orchard strong,.welcome9 strong{display:block;font-size:7cqw;letter-spacing:-.055em;line-height:1.23;margin-bottom:3%;font-weight:750}
+.welcome9{display:block;height:100%;box-sizing:border-box;background:radial-gradient(ellipse at 50% 55%,#ff91b6,#fa487f 82%);color:white;text-align:center;padding-top:14%;font-size:4cqw;font-weight:600;letter-spacing:-.035em}
+.welcome9 strong{margin:1% 0 3%;font-size:10cqw}
+.market-home .sw-main-banner .welcome9 img{width:88%;height:auto;margin:auto;filter:drop-shadow(0 12px 10px #960a3826)}
+.market-home .sw-main-banner .welcome9 img:last-child{width:28%;margin-top:5%;filter:none}
