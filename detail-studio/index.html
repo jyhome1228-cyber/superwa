@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#ffffff">
 <title>마시따 상세페이지 제작 스튜디오</title>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="header">
@@ -13,15 +13,15 @@
  <div class="header-actions"><button id="readProject" class="button ghost">프로젝트 열기</button><input id="projectFile" type="file" accept=".json,application/json" hidden><button id="saveProject" class="button ghost">저장 파일</button><button id="exportMenu" class="button primary" aria-expanded="false">내보내기 <span>▾</span></button>
  <div id="exportPanel" class="export-panel" hidden><button data-export="full-svg">전체 SVG</button><button data-export="full-png">전체 PNG (1,000px)</button><button data-export="section-png">선택 섹션 PNG</button><button data-export="section-svg">선택 섹션 SVG</button></div></div>
 </header>
-<div class="mobile-switch"><button id="mobilePreview" class="active">미리보기</button><button id="mobileEdit">섹션 편집</button><select id="mobileSections" aria-label="섹션 선택"></select></div>
+<div class="mobile-switch"><button id="mobileLayout">구성 선택</button><button id="mobilePreview" class="active">미리보기</button><button id="mobileEdit">섹션 편집</button><select id="mobileSections" aria-label="섹션 선택"></select></div>
 <main class="workspace">
- <aside class="sections"><div class="pane-title"><h1>상세페이지 구성</h1><span id="sectionCount">15개 섹션</span></div><div class="project-info"><p>작업 템플릿</p><strong>프리미엄 엔비사과</strong><span>1,000 × 17,935 px</span></div><nav id="sectionList" aria-label="섹션 목록"></nav><div class="side-note">섹션을 선택하면 오른쪽에서 해당 문구와 이미지를 수정할 수 있습니다.</div></aside>
+ <aside class="sections"><div class="pane-title"><h1>상세페이지 구성</h1><span id="sectionCount">15 / 15개</span></div><div class="section-controls"><label class="select-all"><input id="selectAll" type="checkbox" checked> 전체 선택</label><button id="clearSections" type="button" class="text-button">전체 해제</button></div><div class="project-info"><p>작업 템플릿</p><strong>프리미엄 엔비사과</strong><span id="projectSize">1,000 × 17,935 px</span></div><nav id="sectionList" aria-label="섹션 목록"></nav><div class="side-note">체크한 섹션만 미리보기와 전체 출력에 포함됩니다. 섹션 이름을 누르면 편집할 수 있습니다.</div></aside>
  <section class="preview-pane" aria-label="상세페이지 미리보기">
-  <div class="preview-toolbar"><div><strong id="currentSection">01 배송 안내</strong><span class="preview-caption">원본 비율 유지</span></div><div class="view-buttons"><button id="prevSection" aria-label="이전 섹션">↑</button><button id="nextSection" aria-label="다음 섹션">↓</button><button id="previewMode" aria-pressed="false">선택선 숨기기</button><button id="zoomBtn" aria-pressed="false">100%</button></div></div>
-  <div id="previewScroll" class="preview-scroll"><div class="loading" id="loading">원본 디자인을 불러오는 중입니다.</div><div id="artboard" class="artboard" hidden><div id="svgHost"></div><div id="hitLayer" class="hit-layer"></div></div></div>
+  <div class="preview-toolbar"><div><strong id="currentSection">01 배송 안내</strong><span class="preview-caption">선택 섹션 · 원본 비율 유지</span></div><div class="view-buttons"><button id="prevSection" aria-label="이전 섹션">↑</button><button id="nextSection" aria-label="다음 섹션">↓</button><button id="previewMode" aria-pressed="false">선택선 숨기기</button><button id="zoomBtn" aria-pressed="false">100%</button></div></div>
+  <div id="previewScroll" class="preview-scroll"><div class="loading" id="loading">원본 디자인을 불러오는 중입니다.</div><div id="emptyPreview" class="empty-preview" hidden><strong>선택된 섹션이 없습니다.</strong><p>구성 목록에서 사용할 섹션을 체크해 주세요.</p><button id="emptySelectAll" class="button primary">전체 섹션 선택</button></div><div id="artboard" class="artboard" hidden><div id="svgHost"></div><div id="hitLayer" class="hit-layer"></div></div></div>
  </section>
- <aside class="inspector" id="inspector"><div class="pane-title"><h2>섹션 편집</h2><button id="resetSection" class="text-button">원본 복구</button></div><div class="inspector-intro"><span id="sectionNumber" class="section-num">01</span><h3 id="editorTitle">배송 안내</h3><p id="editorDetail">문구 · 이미지</p></div><div id="fieldList" class="field-list"></div><div class="inspector-footer"><button id="resetAll" class="text-button">전체 원본으로 초기화</button><small>수정 내용은 현재 브라우저에 자동 저장됩니다.</small></div></aside>
+ <aside class="inspector" id="inspector"><div class="pane-title"><h2>섹션 편집</h2><button id="resetSection" class="text-button">원본 복구</button></div><div class="inspector-intro"><span id="sectionNumber" class="section-num">01</span><h3 id="editorTitle">배송 안내</h3><p id="editorDetail">문구 · 이미지</p></div><div class="include-control"><label><input type="checkbox" id="includeSection" checked> 이 섹션을 상세페이지에 포함</label><span id="includeStatus">포함</span></div><div id="fieldList" class="field-list"></div><div class="inspector-footer"><button id="resetAll" class="text-button">전체 원본으로 초기화</button><small>수정 내용은 현재 브라우저에 자동 저장됩니다.</small></div></aside>
 </main>
 <div id="toast" role="status" hidden></div>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body></html>

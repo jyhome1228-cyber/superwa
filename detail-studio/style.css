@@ -9,3 +9,37 @@
 @media(max-width:1100px){.workspace{grid-template-columns:205px minmax(0,1fr) 310px}.header{padding:0 18px}.preview-scroll{padding:22px 20px}.section-name{font-size:12px}.preview-toolbar{padding:0 12px}.view-buttons button{padding:0 6px}.preview-caption{display:none}}
 @media(max-width:760px){:root{--header:60px}.header{padding:0 12px;gap:8px}.brand{gap:7px}.brand img{width:91px}.brand span{display:none}.header-status{display:none}.header-actions{margin-left:auto;gap:4px}.button{padding:7px 8px;font-size:11px;min-height:32px}.button.primary{gap:5px}.mobile-switch{display:flex;height:48px;padding:7px 10px;gap:5px;align-items:center;border-bottom:1px solid var(--line);background:#fff}.mobile-switch button{font-size:11px;border:1px solid var(--line);background:#fff;white-space:nowrap;padding:8px 8px;min-height:33px}.mobile-switch button.active{background:var(--pink);color:white;border-color:var(--pink)}.mobile-switch select{flex:1;min-width:0;font-size:12px;padding:7px;border:1px solid var(--line);border-radius:0;background:white}.workspace{height:calc(100dvh - var(--header) - 48px);display:block}.sections{display:none}.preview-pane{height:100%}.preview-toolbar{height:46px;padding:0 11px}.preview-toolbar strong{font-size:12px;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view-buttons{gap:3px}.view-buttons button{min-height:27px;font-size:10px;padding:0 5px}.preview-scroll{padding:12px 12px 24px}.artboard{width:100%;box-shadow:0 1px 5px #0001}.inspector{display:none;height:100%;border-left:0;overscroll-behavior:contain}.workspace.mobile-edit .preview-pane{display:none}.workspace.mobile-edit .inspector{display:block}.pane-title{height:49px}.inspector-intro{padding:15px 18px}.field-list{padding:14px 18px}.form-row textarea{font-size:16px}.inspector-footer{padding-bottom:40px}}
 @media(max-width:355px){.header-actions .button{padding:6px}.brand img{width:75px}.view-buttons button{font-size:10px;padding:0 4px}.preview-toolbar strong{max-width:105px}}
+/* Section inclusion controls */
+.section-controls{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.select-all,.include-control label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;cursor:pointer}
+.section-controls input[type=checkbox],.section-check,.include-control input{width:16px;height:16px;accent-color:var(--pink);margin:0;flex-shrink:0;cursor:pointer}
+.section-row{display:flex;align-items:center;gap:3px;padding-left:9px;min-height:49px;border:1px solid transparent}
+.section-row .section-button{padding:12px 7px;min-width:0;flex:1;background:transparent}
+.section-row.selected{background:var(--light);color:#d92868}
+.section-row.selected .section-index{color:var(--pink)}
+.section-row:hover{background:#f9f6f7}
+.section-row.selected:hover{background:var(--light)}
+.section-row.excluded{color:#8c8589}
+.section-row.excluded .section-name{text-decoration:line-through;text-decoration-color:#b8afb3;font-weight:500}
+.section-row.excluded.selected .section-name{color:#b4627e}
+.section-row.excluded .section-check{opacity:.8}
+.include-control{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff}
+.include-control>span{font-size:11px;color:#d62b66;white-space:nowrap;font-weight:600}
+.include-control>span.off{color:var(--muted)}
+.empty-preview{margin:70px auto 0;text-align:center;line-height:1.6;color:var(--muted);max-width:350px;padding:16px}
+.empty-preview[hidden],.artboard[hidden],.hit[hidden]{display:none!important}
+.empty-preview strong{font-size:17px;color:var(--ink)}.empty-preview p{font-size:13px;margin:10px 0 18px}.empty-preview button{margin:0 auto}
+@media(max-width:760px){
+.mobile-switch{gap:4px;padding:7px 8px}
+.mobile-switch button{padding:8px 6px;font-size:10px}
+.mobile-switch select{padding:6px 3px;font-size:11px}
+.workspace.mobile-sections .preview-pane,.workspace.mobile-sections .inspector{display:none}
+.workspace.mobile-sections .sections{display:block;height:100%;border-right:0}
+.workspace.mobile-sections .section-button{font-size:14px}
+.workspace.mobile-sections .section-row{min-height:51px;padding-left:12px;gap:8px}
+.workspace.mobile-sections .section-check{width:19px;height:19px}
+.workspace.mobile-sections .section-name{font-size:14px}
+}
+.sections>.pane-title{position:sticky;top:0;background:#fff;z-index:3}
+.sections>.section-controls{position:sticky;top:62px;background:#fff;z-index:3}
+@media(max-width:760px){.sections>.section-controls{top:49px}}
