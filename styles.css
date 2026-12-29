@@ -798,3 +798,9 @@ body .header .header-brand-lockup:has(.header-masidda-logo) {
 .footer-brand.paired::before{color:white}
 .footer-brand.paired a:first-child{order:-1}
 .footer-brand.paired{gap:10px}
+.store .category-icons{grid-template-columns:repeat(5,minmax(0,1fr))}
+.store .category-icons.produce{grid-template-columns:repeat(3,minmax(0,1fr))}
+.store .produce a[aria-current="true"]{color:#da245e!important}
+.store .produce a[aria-current="true"] .cat-circle{box-shadow:inset 0 0 0 1.5px #ff568f;background:#fff0f5}
+.sw-grid .sw-item[hidden]{display:none}
+#gifts{scroll-margin-top:145px}
