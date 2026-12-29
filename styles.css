@@ -781,3 +781,20 @@ html{scroll-padding-top:20px}
 .market-home .sw-main-banner .welcome9 img:last-child{width:28%;margin-top:5%;filter:none}
 
 .benefit-signature img:only-child{width:100%}
+
+/* Horizontal SUPERWA × MASIDDA */
+body .header .header-brand-lockup:has(.header-masidda-logo) {
+ --parent-logo-width:clamp(80px,24vw,138px);
+ --main-logo-width:clamp(73px,22vw,124px);
+ width:auto;flex-flow:row nowrap;align-items:center!important;gap:clamp(6px,1vw,13px)!important;
+}
+.header .header-brand-lockup a:is(.superwa-header-logo,.header-masidda-logo){align-self:center!important}
+.header .header-brand-lockup .header-brand-divider,.footer-brand.paired::before{
+ content:"";display:block!important;flex:none;width:clamp(10px,1.2vw,15px);height:auto!important;aspect-ratio:1;
+ margin:0;border:0;position:static;transform:none;color:#ff568f;
+ background:linear-gradient(45deg,transparent 45%,currentColor 46% 54%,transparent 55%),
+ linear-gradient(-45deg,transparent 45%,currentColor 46% 54%,transparent 55%)!important;
+}
+.footer-brand.paired::before{color:white}
+.footer-brand.paired a:first-child{order:-1}
+.footer-brand.paired{gap:10px}
