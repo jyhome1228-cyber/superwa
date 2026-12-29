@@ -7,8 +7,8 @@
     {
       label: '제철 과일', delay: 6000, type: 'fruit',
       slides: [
-        { name: '마시따 부사사과', img: './assets/masidda-apple.webp', alt: '마시따 핑크 스티커가 붙은 부사사과', href: './product.html?item=apple' },
-        { name: '제주 감귤', img: './assets/masidda-mandarin.webp', alt: '마시따 핑크 스티커가 붙은 제주 감귤', href: 'https://superwa1.cafe24.com/product/%EC%8A%88%ED%8D%BC%EC%99%80-%EC%A0%9C%EC%A3%BC-%ED%96%87%EC%82%B4-%EB%8B%B4%EC%9D%80-12%EB%B8%8C%EB%A6%AD%EC%8A%A4%EC%9D%B4%EC%83%81-%EA%B0%90%EA%B7%A4-25kg-3kg-5kg/327/category/1/display/3/?icid=MAIN.product_listmain_2' }
+        { name: '마시따 부사사과', img: './assets/masidda-apple.webp', alt: '마시따 핑크 스티커가 붙은 부사사과', href: 'https://superwa.co.kr/product/슈퍼와-마시따-부사-사과-당도선별-품질보장-선물용-2kg-5kg/15/category/1/display/2/?icid=MAIN.product_listmain_1' },
+        { name: '제주 감귤', img: './assets/masidda-mandarin.webp', alt: '마시따 핑크 스티커가 붙은 제주 감귤', href: 'https://superwa.co.kr/product/슈퍼와-제주-햇살-담은-12브릭스이상-감귤-25kg-3kg-5kg/327/category/1/display/3/?icid=MAIN.product_listmain_2' }
       ]
     },
     {

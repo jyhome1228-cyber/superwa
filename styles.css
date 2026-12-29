@@ -736,3 +736,34 @@ html{scroll-padding-top:20px}
 .market-home .line-promo .line-promo-copy strong{font-size:21px}
 .market-home .line-promo,.market-home .line-promo>img{min-height:0;height:245px}
 }
+
+/* Superwa catalog, in the order of the public displays. */
+.sw-block{padding:36px 4.6%;background:#fff;min-width:0}
+.sw-block+.sw-block{padding-top:12px}
+.sw-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:8px}
+.sw-heading :is(h1,h2){font-size:clamp(19px,5vw,22px);line-height:1.35;margin:0;letter-spacing:-.045em;font-weight:750}
+.sw-heading a{font-size:12px;color:#60565a;white-space:nowrap}
+.sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.sw-grid a{min-width:0;display:block;letter-spacing:-.035em}
+.sw-grid img{width:100%;aspect-ratio:1;display:block;object-fit:cover;background:#faf5f6}
+.sw-grid a>div{position:relative}
+.sw-item i{position:absolute;left:0;bottom:0;background:#30272bda;color:white;padding:5px 10px;font-size:11px;font-style:normal}
+.sw-grid a>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:clamp(13px,3.45vw,15px);line-height:1.5;margin:11px 0 5px;word-break:keep-all;overflow-wrap:anywhere}
+.sw-item b{font-size:clamp(14px,4vw,17px);white-space:nowrap;margin-right:6px}
+.sw-item del{font-size:11px;color:#81767b;white-space:nowrap}
+.sw-scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#edafc3 transparent;padding-bottom:14px}
+.sw-scroll>a{flex:0 0 calc(47% - 7px);scroll-snap-align:start}
+.sw-scroll .sw-item span{min-height:3em}
+.sw-block .live-listing{margin-top:30px}
+.sw-block .live-listing a:hover{background:#fff2f6}
+#reviews.sw-block{padding-bottom:40px}
+@media(max-width:360px){.sw-grid{column-gap:10px}.sw-item del{font-size:10px}}
+.market-home .store .hero{height:auto;aspect-ratio:4/5;max-height:none}
+.market-home .sw-main-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.market-home .store .category-icons{padding-block:30px 22px;border:0}
+.market-home .sw-block#recommend{padding-top:20px}
+.market-home .sw-scroll>a{flex-basis:37.6%}
+.market-home .sw-scroll .sw-item span{min-height:4.5em;-webkit-line-clamp:3}
+.market-home .sw-scroll .sw-item del{display:block;margin-top:3px}
+.market-home .sw-scroll{gap:12px}
+.market-home .hero-pagination{color:white;text-shadow:0 1px 3px #0009}
