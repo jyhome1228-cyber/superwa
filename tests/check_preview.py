@@ -25,6 +25,16 @@ with sync_playwright() as p:
             layouts.append([width,name,m])
             if m['sw']>m['vw']+2: errors.append(f'{width} {name} overflow {m}')
             if m['header'] and m['actions'] and m['header']>m['actions']+1:errors.append(f'{width} {name} logo overlaps actions {m}')
+            if m['header'] is not None:
+                mark=page.evaluate("""async()=>{
+                    const parent=document.querySelector('.superwa-header-logo img'), main=document.querySelector('.header-masidda-logo img');
+                    await Promise.all([parent.decode(),main.decode()]);
+                    const s=parent.getBoundingClientRect(), m=main.getBoundingClientRect(), h=document.querySelector('header.header').getBoundingClientRect();
+                    // Optical bounds of the original SUPERWA SVG (MASIDDA fills its viewBox).
+                    return {left:s.left+s.width*.029-m.left,ratio:s.width*.938/m.width,gap:m.top-s.top-s.height*.8333,top:s.top+s.height*.1167-h.top,bottom:h.bottom-m.bottom,actions:document.querySelector('.header-actions').getBoundingClientRect().left-m.right};
+                }""")
+                if not (abs(mark['left'])<.2 and .64<mark['ratio']<.67 and 5<=mark['gap']<=8 and min(mark['top'],mark['bottom'])>=10 and mark['actions']>24):
+                    errors.append(f'{width} {name} optical logo alignment {mark}')
             for href in page.locator('a[href^="./"]').evaluate_all('(els)=>els.map(a=>a.getAttribute("href"))'):
                 if not (root/urlparse(href).path).exists():errors.append('broken internal link '+href)
             if name=='index':

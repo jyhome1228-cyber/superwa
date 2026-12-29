@@ -595,14 +595,40 @@ html{scroll-padding-top:20px}
   .side-banner { max-width:100%; }
 }
 
-/* Shared storefront lockup and responsive merchandising rail */
-:root{--masidda-sticky-header:90px}
-.header .header-brand-lockup{flex-flow:column nowrap;align-items:center!important;justify-content:center;gap:5px!important;width:128px;flex:none;height:100%}
+/* Option B: left-aligned, stacked brand lockup. Original SVG artwork is unchanged. */
+:root{--masidda-sticky-header:84px}
+.header .header-brand-lockup{
+ --parent-logo-width:90px;
+ --main-logo-width:128px;
+ display:flex;flex-flow:column nowrap;align-items:flex-start!important;
+ justify-content:center!important;gap:3px!important;width:var(--main-logo-width);
+ min-width:0;flex:none;height:100%;
+}
 .header .header-brand-divider{display:none!important}
 .header .header-brand-lockup .superwa-header-logo,
-.header .header-brand-lockup .superwa-header-logo img{width:80px!important;min-width:0!important;max-width:80px!important;height:24px!important;max-height:24px!important;flex:none!important;object-position:center!important}
-.header .header-brand-lockup .header-masidda-logo,
-.header .header-brand-lockup .header-masidda-logo img{width:128px!important;max-width:128px!important;height:30px!important;max-height:30px!important;flex:none!important;object-fit:contain}
+.header .header-brand-lockup .header-masidda-logo{
+ display:block!important;align-self:flex-start!important;flex:none!important;
+ margin:0!important;padding:0!important;background:transparent!important;
+ min-width:0!important;height:auto!important;max-height:none!important;overflow:visible;
+}
+.header .header-brand-lockup .superwa-header-logo{
+ width:var(--parent-logo-width)!important;max-width:var(--parent-logo-width)!important;
+ aspect-ratio:3422/1025;
+}
+.header .header-brand-lockup .header-masidda-logo{
+ width:var(--main-logo-width)!important;max-width:var(--main-logo-width)!important;
+ aspect-ratio:232/54;
+}
+.header .header-brand-lockup .superwa-header-logo img,
+.header .header-brand-lockup .header-masidda-logo img{
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;height:auto!important;max-height:none!important;
+ object-fit:contain!important;object-position:left center!important;
+}
+/* SUPERWA has 2.9% transparent left padding in its original viewBox.
+   Compensate optically without editing, clipping or stretching the mark. */
+.header .header-brand-lockup .superwa-header-logo img{transform:translateX(-2.9%)}
+.header .header-brand-lockup a:focus-visible{outline:2px solid #c42760;outline-offset:3px}
 .store .main-nav-inner{width:100%;justify-content:space-between;gap:14px}
 .store .main-nav-inner a{flex:none}
 .store .main-nav-inner a.active{color:#c42760!important}
@@ -622,10 +648,8 @@ html{scroll-padding-top:20px}
  .site-frame .right-promo .side-banner{width:100%;height:auto;aspect-ratio:340/410}
 }
 @media(max-width:520px){
- :root{--masidda-sticky-header:80px}
- .header .header-brand-lockup{width:112px;gap:4px!important}
- .header .header-brand-lockup .superwa-header-logo,.header .header-brand-lockup .superwa-header-logo img{width:70px!important;height:21px!important}
- .header .header-brand-lockup .header-masidda-logo,.header .header-brand-lockup .header-masidda-logo img{width:112px!important;height:26px!important}
+ :root{--masidda-sticky-header:76px}
+ .header .header-brand-lockup{--parent-logo-width:78px;--main-logo-width:112px;gap:2px!important}
  .store .main-nav-inner{gap:16px;width:max-content;min-width:100%}
  .store .main-nav-inner a{font-size:13px!important}
  .store .section-head h2,.store .listing-heading h2{font-size:20px!important}
