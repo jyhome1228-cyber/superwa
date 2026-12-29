@@ -779,3 +779,10 @@ html{scroll-padding-top:20px}
 .welcome9 strong{margin:1% 0 3%;font-size:10cqw}
 .market-home .sw-main-banner .welcome9 img{width:88%;height:auto;margin:auto;filter:drop-shadow(0 12px 10px #960a3826)}
 .market-home .sw-main-banner .welcome9 img:last-child{width:28%;margin-top:5%;filter:none}
+
+/* Keep the vector mark independent of the photo resolution. */
+.seal10{position:absolute;pointer-events:none;width:22%;aspect-ratio:1;left:51%;top:30.5%;transform:translate(-50%,-50%) rotate(3deg);border-radius:50%;background:url('./assets/lockup-white.svg') center/91% auto no-repeat,linear-gradient(145deg,#ff699e,#fa377c);box-shadow:inset 0 1px 1px #ffffff59,0 2px 4px #4a001f66}
+.seal10.mandarin{top:30%;transform:translate(-50%,-50%) rotate(-4deg)}
+.promo-fruit .seal10{width:27%;left:49.8%;top:46%}
+.promo-fruit .mandarin{left:50%;top:48.5%;width:29%}
+.benefit-signature img:only-child{width:100%}
