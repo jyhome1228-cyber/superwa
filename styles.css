@@ -660,3 +660,60 @@ html{scroll-padding-top:20px}
 @media(max-width:520px){
  .store .slide-apple .hero-photo{height:min(64%,calc(100% - 172px))}
 }
+
+/* MASIDDA cursor: original four-point logo symbol, only for precision pointers. */
+@media (hover:hover) and (pointer:fine){
+ body{cursor:url("./assets/masidda-cursor.svg") 13 13,auto}
+ a,button,summary,select,label,[role="button"],.bottom-navigation-item,.footer-business summary{cursor:url("./assets/masidda-cursor-link.svg") 13 13,pointer}
+ input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),textarea,[contenteditable="true"]{cursor:text}
+}
+/* Two independent two-item carousels, with the same data for the mobile strip. */
+.mobile-promo-slot{display:none}
+.right-promo[data-promotions]{gap:16px!important}
+.promo-carousel{position:relative;isolation:isolate;width:100%;aspect-ratio:340/410;overflow:hidden;background:#ffedf4;min-width:0;container-type:inline-size}
+.promo-slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility .38s}
+.promo-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+.promo-slide:focus-visible{outline:3px solid #c42760;outline-offset:-3px}
+.promo-fruit{background:#fff}
+.promo-fruit-img{width:100%;height:80%;min-height:0;display:block;object-fit:cover;object-position:center 67%}
+.promo-fruit-caption{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:3% 6%;background:#fff3f7;color:#3a2730}
+.promo-fruit-caption strong{font-size:clamp(12px,6.4cqi,23px);line-height:1.25;letter-spacing:-.055em;font-weight:800}
+.promo-fruit-caption>span,.promo-benefit-link{display:flex;align-items:center;gap:5px;font-size:clamp(10px,3.6cqi,12px);font-weight:650;line-height:1.25}
+.promo-fruit-caption>span{color:#b32c60}
+.promo-fruit-caption svg,.promo-benefit-link svg{width:1.25em;height:1.25em;flex:none}
+.promo-benefit{padding:8% 8% 7%;align-items:center;justify-content:flex-start;text-align:center;overflow:hidden}
+.promo-join{background:#ff568f;color:#fff}
+.promo-review{background:#fce8f0;color:#a52254}
+.promo-benefit-brand{width:37%;align-self:flex-start;margin-bottom:clamp(9px,8cqi,28px)}
+.promo-benefit-brand img{display:block;width:100%;height:auto}
+.promo-benefit-name{font-size:clamp(15px,7.1cqi,26px);line-height:1.18;letter-spacing:-.06em;font-weight:800;margin-bottom:9%;white-space:nowrap}
+.promo-ticket{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4%;width:91%;min-height:37%;padding:7% 5%;background:white;color:#c42760;clip-path:polygon(0 0,100% 0,100% 42%,96% 50%,100% 58%,100% 100%,0 100%,0 58%,4% 50%,0 42%);transform:rotate(-5deg)}
+.promo-ticket::after{content:"";position:absolute;inset:0;background:url("./assets/masidda-favicon.svg") no-repeat 95% 6%/19%;opacity:.14;pointer-events:none;z-index:-1}
+.promo-review .promo-ticket{background:#ff568f;color:white;transform:rotate(5deg)}
+.promo-review .promo-ticket::after{filter:brightness(0) invert(1);opacity:.28}
+.promo-ticket-prefix{font-size:clamp(9px,3.6cqi,13px);font-weight:750;letter-spacing:.06em}
+.promo-amount{font-size:clamp(22px,14cqi,49px);letter-spacing:-.06em;line-height:1;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.promo-amount small{font-size:.48em;margin-left:.12em;letter-spacing:-.04em}
+.promo-ticket-desc{font-size:clamp(10px,4.2cqi,15px);font-weight:750;line-height:1.3;margin-top:4%}
+.promo-benefit-link{align-self:center;margin-top:auto;margin-bottom:3%;padding-top:5%;font-size:clamp(11px,4.5cqi,15px);font-weight:750}
+.promo-join .promo-benefit-link{color:white}
+.promo-review .promo-benefit-link{color:#ad2756}
+.promo-controls{position:absolute;z-index:3;top:9px;right:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);color:#b62d5e;padding:0 2px;box-shadow:0 1px 8px #4e142214}
+.promo-controls button{background:transparent;border:0;color:inherit;display:grid;place-items:center;padding:0;width:25px;height:26px;min-width:0}
+.promo-controls button[hidden]{display:none}
+.promo-controls button:focus-visible{outline-offset:-2px}
+.promo-dot span{display:block;width:13px;height:2px;background:#e8b9ca}
+.promo-dot.is-active span{background:#c42760;width:15px}
+.promo-pause svg{width:16px;height:16px}
+@media (max-width:950px){
+ .mobile-promo-slot{display:block;padding:12px 16px 0;background:white}
+ .mobile-promo-slot .right-promo[data-promotions]{display:grid!important;position:static!important;inset:auto!important;width:100%!important;transform:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;margin:0!important}
+ .mobile-promo-slot .promo-carousel{aspect-ratio:340/410}
+ .mobile-promo-slot .promo-controls{top:5px;right:5px}
+ .mobile-promo-slot .promo-controls button{width:24px;height:24px}
+ .mobile-promo-slot .promo-dot span{width:10px}
+ .mobile-promo-slot .promo-dot.is-active span{width:13px}
+ .mobile-promo-slot .promo-benefit-brand{width:35%;margin-bottom:11%}
+ .mobile-promo-slot .promo-benefit-name{font-size:clamp(13px,7.2cqi,23px)}
+}
+@media(prefers-reduced-motion:reduce){.promo-slide{transition:none!important}}
