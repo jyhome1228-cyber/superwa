@@ -595,14 +595,44 @@ html{scroll-padding-top:20px}
   .side-banner { max-width:100%; }
 }
 
-/* 2026-12-29 customer-approved vertical brand hierarchy */
-.header .header-brand-lockup{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:134px;min-width:0}
-.header .header-brand-lockup .superwa-header-logo{width:65px!important;min-width:65px!important;max-width:65px!important;height:18px!important}
-.header .header-brand-lockup .superwa-header-logo img{width:65px!important;min-width:0!important;max-width:65px!important;height:18px!important;max-height:18px!important;object-position:center!important}
+/* Shared storefront lockup and responsive merchandising rail */
+:root{--masidda-sticky-header:90px}
+.header .header-brand-lockup{flex-flow:column nowrap;align-items:center!important;justify-content:center;gap:5px!important;width:128px;flex:none;height:100%}
 .header .header-brand-divider{display:none!important}
-.header .header-masidda-logo{width:132px!important;height:34px!important}
-.header .header-masidda-logo img{width:132px!important;max-width:132px!important;height:auto!important;max-height:34px!important}
-@media(max-width:390px){
-  .header .header-brand-lockup{width:120px}
-  .header .header-masidda-logo,.header .header-masidda-logo img{width:118px!important;max-width:118px!important}
+.header .header-brand-lockup .superwa-header-logo,
+.header .header-brand-lockup .superwa-header-logo img{width:80px!important;min-width:0!important;max-width:80px!important;height:24px!important;max-height:24px!important;flex:none!important;object-position:center!important}
+.header .header-brand-lockup .header-masidda-logo,
+.header .header-brand-lockup .header-masidda-logo img{width:128px!important;max-width:128px!important;height:30px!important;max-height:30px!important;flex:none!important;object-fit:contain}
+.store .main-nav-inner{width:100%;justify-content:space-between;gap:14px}
+.store .main-nav-inner a{flex:none}
+.store .main-nav-inner a.active{color:#c42760!important}
+.store .hero{height:clamp(390px,112vw,540px)}
+.store .hero-slide .hero-copy{top:clamp(26px,7vw,36px);left:clamp(20px,6vw,30px);bottom:auto}
+.store .hero-slide .hero-copy h1{font-size:clamp(26px,6.9vw,34px)!important;letter-spacing:-.045em;line-height:1.28;margin:9px 0}
+.store .slide-apple .hero-photo{height:64%;background-position:center 54%}
+.store .listing-heading h2,.store .section-head h2{font-size:22px!important;letter-spacing:-.04em}
+.store .listing-heading{padding-block:30px 22px}
+.store .listing-grid{column-gap:14px;row-gap:28px}
+.store .listing-photo img,.store .product-photo img{object-fit:cover}
+.store .brand-landing-links{padding-block:24px 36px}
+@media(min-width:951px){
+ body .site-frame{width:min(100% - 64px,896px);margin-inline:auto;display:grid;grid-template-columns:520px minmax(0,1fr);gap:32px;align-items:start}
+ body .site-frame .store{grid-area:1/1;margin:0;min-width:0}
+ body .site-frame .right-promo{grid-area:1/2;position:sticky!important;inset:24px auto auto!important;width:100%!important;margin:0;transform:none!important;align-self:start}
+ .site-frame .right-promo .side-banner{width:100%;height:auto;aspect-ratio:340/410}
+}
+@media(max-width:520px){
+ :root{--masidda-sticky-header:80px}
+ .header .header-brand-lockup{width:112px;gap:4px!important}
+ .header .header-brand-lockup .superwa-header-logo,.header .header-brand-lockup .superwa-header-logo img{width:70px!important;height:21px!important}
+ .header .header-brand-lockup .header-masidda-logo,.header .header-brand-lockup .header-masidda-logo img{width:112px!important;height:26px!important}
+ .store .main-nav-inner{gap:16px;width:max-content;min-width:100%}
+ .store .main-nav-inner a{font-size:13px!important}
+ .store .section-head h2,.store .listing-heading h2{font-size:20px!important}
+}
+@media(min-width:951px){
+ body .bottom-navigation,body .detail-bottom{left:max(32px,calc(50% - 448px));transform:none}
+}
+@media(max-width:520px){
+ .store .slide-apple .hero-photo{height:min(64%,calc(100% - 172px))}
 }
